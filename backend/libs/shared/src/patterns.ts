@@ -20,7 +20,9 @@ export const USER_PATTERNS = {
   REFRESH: 'user.refresh',
   FORGOT_PASSWORD: 'user.forgotPassword',
   RESET_PASSWORD: 'user.resetPassword',
+  CHANGE_PASSWORD: 'user.changePassword',
   FIND_BY_EMAIL: 'user.findByEmail',
+  FIND_EXTINGUISHERS: 'user.findExtinguishers',
 } as const;
 
 /** Fire Extinguisher Service patterns */
@@ -33,6 +35,11 @@ export const EXTINGUISHER_PATTERNS = {
   STATS: 'extinguisher.stats',
   CHECK_EXPIRED: 'extinguisher.checkExpired',
   MARK_EXPIRED: 'extinguisher.markExpired',
+  ASSIGN_USER: 'extinguisher.assignUser',
+  REMOVE_ASSIGNMENT: 'extinguisher.removeAssignment',
+  GET_ASSIGNEE: 'extinguisher.getAssignee',
+  FIND_BY_USER: 'extinguisher.findByUser',
+  FIND_ONE_DETAILED: 'extinguisher.findOneDetailed',
 } as const;
 
 /** Inspection Service patterns */
@@ -41,6 +48,7 @@ export const INSPECTION_PATTERNS = {
   FIND_ONE: 'inspection.findOne',
   SCHEDULE: 'inspection.schedule',
   UPDATE: 'inspection.update',
+  UPDATE_STATUS: 'inspection.updateStatus',
   CANCEL: 'inspection.cancel',
 } as const;
 
@@ -60,6 +68,7 @@ export const NOTIFICATION_PATTERNS = {
   SEND_MAINTENANCE: 'notification.sendMaintenance',
   SEND_REMINDER: 'notification.sendReminder',
   SEND_TEST: 'notification.sendTest',
+  SEND_POLICE_EXPIRED: 'notification.sendPoliceExpired',
 } as const;
 
 /** Report Service patterns */
@@ -74,4 +83,8 @@ export const REPORT_PATTERNS = {
   BETWEEN: 'report.between',
   EXPORT_PDF: 'report.exportPdf',
   EXPORT_CSV: 'report.exportCsv',
+  DASHBOARD_CHARTS: 'report.dashboardCharts',
+  STOCK_DAILY: 'report.stockDaily',
+  STOCK_MONTHLY: 'report.stockMonthly',
+  STOCK_YEARLY: 'report.stockYearly',
 } as const;

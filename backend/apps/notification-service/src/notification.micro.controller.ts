@@ -36,4 +36,9 @@ export class NotificationMicroController {
   sendTest(@Payload() email: string) {
     return this.service.sendTestEmail(email);
   }
+
+  @MessagePattern(NOTIFICATION_PATTERNS.SEND_POLICE_EXPIRED)
+  sendPoliceExpired(@Payload() data: any) {
+    return this.service.sendPoliceExpiredAlert(data);
+  }
 }

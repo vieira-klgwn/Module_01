@@ -11,14 +11,25 @@ export class InspectionMicroController {
   findAll(@Payload() params: any) { return this.service.findAll(params); }
 
   @MessagePattern(INSPECTION_PATTERNS.FIND_ONE)
-  findOne(@Payload() id: number) { return this.service.findOne(id); }
+  findOne(@Payload() data: { id: number; role?: string; userId?: number }) {
+    return this.service.findOne(data.id, data.role, data.userId);
+  }
 
   @MessagePattern(INSPECTION_PATTERNS.SCHEDULE)
   schedule(@Payload() dto: any) { return this.service.schedule(dto); }
 
   @MessagePattern(INSPECTION_PATTERNS.UPDATE)
-  update(@Payload() data: { id: number; dto: any }) { return this.service.update(data.id, data.dto); }
+  update(@Payload() data: { id: number; dto: any; role?: string }) {
+    return this.service.update(data.id, data.dto, data.role);
+  }
+
+  @MessagePattern(INSPECTION_PATTERNS.UPDATE_STATUS)
+  updateStatus(@Payload() data: { id: number; status: string; notes?: string }) {
+    return this.service.updateStatus(data.id, data.status, data.notes);
+  }
 
   @MessagePattern(INSPECTION_PATTERNS.CANCEL)
-  cancel(@Payload() id: number) { return this.service.cancel(id); }
+  cancel(@Payload() data: { id: number; role?: string; userId?: number }) {
+    return this.service.cancel(data.id, data.role, data.userId);
+  }
 }

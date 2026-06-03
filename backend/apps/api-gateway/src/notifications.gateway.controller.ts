@@ -1,11 +1,17 @@
-import { Controller, Get, Inject, Query } from '@nestjs/common';
+import { Controller, Get, Inject, Query, UseGuards } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { firstValueFrom } from 'rxjs';
 import { NOTIFICATION_PATTERNS } from '../../../libs/shared/src/patterns';
 import { SERVICE_TOKENS } from '../../../libs/shared/src/ports';
+import { JwtAuthGuard } from '../../../src/auth/jwt-auth.guard';
+import { RolesGuard } from '../../../src/auth/roles.guard';
+import { Roles } from '../../../src/auth/roles.decorator';
 
 @ApiTags('Notifications')
+@ApiBearerAuth()
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('ADMIN')
 @Controller('notifications')
 export class NotificationsGatewayController {
   constructor(@Inject(SERVICE_TOKENS.NOTIFICATION) private client: ClientProxy) {}

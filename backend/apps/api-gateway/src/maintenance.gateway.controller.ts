@@ -14,6 +14,7 @@ import { CurrentUser } from '../../../src/auth/current-user.decorator';
 @ApiTags('Maintenance')
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('ADMIN', 'INSPECTOR')
 @Controller('maintenance')
 export class MaintenanceGatewayController {
   constructor(

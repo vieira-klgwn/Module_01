@@ -9,6 +9,13 @@ enum ExtinguisherStatusDto {
   SERVICED = 'SERVICED',
 }
 
+enum ExtinguisherTypeDto {
+  WATER = 'WATER',
+  FOAM = 'FOAM',
+  DRY_CHEMICAL = 'DRY_CHEMICAL',
+  CO2 = 'CO2',
+}
+
 export class CreateExtinguisherDto {
   @ApiProperty({ description: 'Unique serial number' })
   @IsString()
@@ -20,7 +27,9 @@ export class CreateExtinguisherDto {
 
   @ApiProperty({ example: 'CO2', description: 'Extinguisher type' })
   @IsString()
-  type!: string;
+  type!: ExtinguisherTypeDto;
+
+
 
   @ApiProperty({ example: '5kg', description: 'Extinguisher size' })
   @IsString()

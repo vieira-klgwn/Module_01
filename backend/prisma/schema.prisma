@@ -45,6 +45,7 @@ enum InspectionStatus {
   SCHEDULED
   IN_PROGRESS
   COMPLETED
+  MISSED
   CANCELLED
 }
 
@@ -85,8 +86,8 @@ model Extinguisher {
   id               Int                @id @default(autoincrement())
   serialNumber     String             @unique @map("serial_number")
   location         String             @default("Unknown")
-  type             String             @default("CO2")
-  size             String             @default("Standard")
+  type             ExtinguisherType   @default(WATER)
+  size             String             @default("2.5 lbs.")
   installationDate DateTime?          @map("installation_date")
   status           ExtinguisherStatus @default(ACTIVE)
   expiryDate       DateTime?          @map("expiry_date")
@@ -94,13 +95,20 @@ model Extinguisher {
   policeNotified   Boolean            @default(false) @map("police_notified")
 
   userId Int?  @map("customerId")
-  user   User? @relation(fields: [userId], references: [id])
+  user   User? @relation(fields: [userId], references: [id]) 
 
   inspections        Inspection[]
   maintenanceRecords Maintenance[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+enum ExtinguisherType {
+  WATER
+  FOAM
+  DRY_CHEMICAL
+  CO2
 }
 
 // ----------------------------------------------------------------------------

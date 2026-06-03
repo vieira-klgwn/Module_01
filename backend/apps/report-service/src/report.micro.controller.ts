@@ -8,7 +8,26 @@ export class ReportMicroController {
   constructor(private service: ReportsService) {}
 
   @MessagePattern(REPORT_PATTERNS.DASHBOARD)
-  dashboard() { return this.service.dashboard(); }
+  dashboard(@Payload() data?: { role?: string; userId?: number }) {
+    if (data?.role === 'USER' && data.userId) return this.service.dashboardForUser(data.userId);
+    return this.service.dashboard();
+  }
+
+  @MessagePattern(REPORT_PATTERNS.DASHBOARD_CHARTS)
+  dashboardCharts(@Payload() data: { role?: string; userId?: number }) {
+    return this.service.dashboardCharts(data?.role, data?.userId);
+  }
+
+  @MessagePattern(REPORT_PATTERNS.STOCK_DAILY)
+  stockDaily(@Payload() date: string) { return this.service.stockDaily(date); }
+
+  @MessagePattern(REPORT_PATTERNS.STOCK_MONTHLY)
+  stockMonthly(@Payload() data: { year: number; month: number }) {
+    return this.service.stockMonthly(data.year, data.month);
+  }
+
+  @MessagePattern(REPORT_PATTERNS.STOCK_YEARLY)
+  stockYearly(@Payload() year: number) { return this.service.stockYearly(year); }
 
   @MessagePattern(REPORT_PATTERNS.DAILY)
   daily(@Payload() date: string) { return this.service.daily(date); }
@@ -36,12 +55,12 @@ export class ReportMicroController {
   }
 
   @MessagePattern(REPORT_PATTERNS.EXPORT_PDF)
-  exportPdf(@Payload() data: { from: string; to: string }) {
-    return this.service.exportPdf(data.from, data.to);
+  exportPdf(@Payload() data: { from: string; to: string; type?: string }) {
+    return this.service.exportPdf(data.from, data.to, data.type);
   }
 
   @MessagePattern(REPORT_PATTERNS.EXPORT_CSV)
-  exportCsv(@Payload() data: { from: string; to: string }) {
-    return this.service.exportCsv(data.from, data.to);
+  exportCsv(@Payload() data: { from: string; to: string; type?: string }) {
+    return this.service.exportCsv(data.from, data.to, data.type);
   }
 }

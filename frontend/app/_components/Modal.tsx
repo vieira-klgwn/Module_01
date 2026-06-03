@@ -1,7 +1,6 @@
 "use client";
 import { ReactNode } from "react";
 
-/** Tiny modal — appears in the middle of the screen with a dim backdrop. */
 export default function Modal({
   open,
   onClose,
@@ -21,16 +20,15 @@ export default function Modal({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
       onClick={onClose}
     >
-      <div
-        className="w-full max-w-lg rounded-xl bg-[var(--surface)] shadow-xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="w-full max-w-lg card shadow-xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
-          <h3 className="font-semibold">{title}</h3>
-          <button onClick={onClose} className="text-[var(--muted)] hover:text-[var(--foreground)]">✕</button>
+          <h3 className="font-semibold text-[var(--foreground)]">{title}</h3>
+          <button type="button" onClick={onClose} className="text-[var(--muted)] hover:text-[var(--foreground)]" aria-label="Close">✕</button>
         </div>
-        <div className="px-4 py-4">{children}</div>
-        {footer && <div className="flex justify-end gap-2 border-t border-[var(--border)] px-4 py-3">{footer}</div>}
+        <div className="px-4 py-4 text-[var(--foreground)]">{children}</div>
+        {footer && (
+          <div className="flex justify-end gap-2 border-t border-[var(--border)] px-4 py-3">{footer}</div>
+        )}
       </div>
     </div>
   );

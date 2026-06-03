@@ -67,6 +67,32 @@ export class NotificationsService {
     return { sent: true, to: email };
   }
 
+  /** Notify police when admin marks an extinguisher as EXPIRED */
+  async sendPoliceExpiredAlert(data: {
+    serialNumber: string;
+    location: string;
+    type: string;
+    assignedUser: string;
+    expiryDate?: string | null;
+  }) {
+    const policeEmail = process.env.POLICE_EMAIL || 'klgwnboy@gmail.com';
+    await this.mailService.send(
+      policeEmail,
+      'Non-Compliant Fire Extinguisher — Police Alert',
+      `<h2>Expired Fire Extinguisher Report</h2>
+       <p>An extinguisher has been marked <strong>EXPIRED</strong> and requires monitoring for non-compliance with fire safety maintenance.</p>
+       <ul>
+         <li><strong>Serial:</strong> ${data.serialNumber}</li>
+         <li><strong>Location:</strong> ${data.location}</li>
+         <li><strong>Type:</strong> ${data.type}</li>
+         <li><strong>Assigned user:</strong> ${data.assignedUser}</li>
+         <li><strong>Expiry date:</strong> ${data.expiryDate ? new Date(data.expiryDate).toLocaleDateString() : 'Not set'}</li>
+       </ul>
+       <p>Please follow up with the responsible party to ensure compliance.</p>`,
+    );
+    return { sent: true, to: policeEmail };
+  }
+
   /**
    * CRON JOB — runs every day at 8:00 AM
    * Checks for expired extinguishers and sends reminder emails

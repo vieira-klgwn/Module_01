@@ -5,6 +5,7 @@ enum InspectionStatusDto {
   SCHEDULED = 'SCHEDULED',
   IN_PROGRESS = 'IN_PROGRESS',
   COMPLETED = 'COMPLETED',
+  MISSED = 'MISSED',
   CANCELLED = 'CANCELLED',
 }
 

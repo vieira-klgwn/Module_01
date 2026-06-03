@@ -1,8 +1,9 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import useAuth from "../../context/AuthContext";
+import PasswordInput from "../../_components/PasswordInput";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -12,7 +13,6 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  // If we're already logged in, skip the page.
   useEffect(() => {
     if (!loading && user) router.replace("/dashboard");
   }, [loading, user, router]);
@@ -21,55 +21,31 @@ export default function LoginPage() {
     e.preventDefault();
     setError(null);
     setSubmitting(true);
-    try {
-      await login(email, password);
-    } catch (err: any) {
-      setError(err.message || "Login failed");
-    } finally {
-      setSubmitting(false);
-    }
+    try { await login(email, password); }
+    catch (err: any) { setError(err.message || "Login failed"); }
+    finally { setSubmitting(false); }
   };
 
   return (
     <div>
       <h1 className="text-2xl font-bold mb-1">Sign in</h1>
-      <p className="text-sm text-[var(--muted)] mb-6">Welcome back. Enter your credentials.</p>
+      <p className="text-sm text-[var(--muted)] mb-6">Welcome back to FEMS</p>
 
-      {error && (
-        <div className="mb-4 rounded-md bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
-          {error}
-        </div>
-      )}
+      {error && <div className="mb-4 alert-error">{error}</div>}
 
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
           <label className="text-sm font-medium">Email</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            className="mt-1 w-full rounded-md border border-[var(--border)] px-3 py-2 outline-none focus:border-[var(--accent)]"
-            placeholder="jane@example.com"
-          />
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required
+            className="input-field mt-1" placeholder="jane@example.com" />
         </div>
         <div>
           <label className="text-sm font-medium">Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            className="mt-1 w-full rounded-md border border-[var(--border)] px-3 py-2 outline-none focus:border-[var(--accent)]"
-            placeholder="••••••••"
-          />
+          <div className="mt-1">
+            <PasswordInput value={password} onChange={setPassword} autoComplete="current-password" required />
+          </div>
         </div>
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full rounded-md bg-[var(--accent)] py-2 text-white font-medium hover:opacity-90 disabled:opacity-50"
-        >
+        <button type="submit" disabled={submitting} className="w-full btn-primary py-2.5">
           {submitting ? "Signing in..." : "Sign in"}
         </button>
       </form>

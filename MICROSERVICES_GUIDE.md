@@ -224,3 +224,9 @@ Full docs: http://localhost:3000/api/docs
 | admin@example.com | Admin@12345 | ADMIN |
 | user@example.com | User@12345 | USER |
 | inspector@example.com | Inspector@12345 | INSPECTOR |
+
+---
+
+## Additional Exam Features
+
+For stock reports, extinguisher assignment, role-based access, phone validation, inspection workflow, and UI upgrades, see **[ADDITIONAL_FEATURES.md](./ADDITIONAL_FEATURES.md)**.

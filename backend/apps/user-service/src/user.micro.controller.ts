@@ -75,6 +75,11 @@ export class UserMicroController {
     return this.authService.resetPassword(dto);
   }
 
+  @MessagePattern(USER_PATTERNS.CHANGE_PASSWORD)
+  changePassword(@Payload() data: { userId: number; dto: any }) {
+    return this.authService.changePassword(data.userId, data.dto);
+  }
+
   @MessagePattern(USER_PATTERNS.FIND_BY_EMAIL)
   findByEmail(@Payload() email: string) {
     return this.userService.findByEmail(email);
