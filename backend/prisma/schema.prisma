@@ -1,0 +1,167 @@
+// ============================================================================
+// PRISMA SCHEMA — single source of truth for the database
+// ============================================================================
+// All microservices share ONE PostgreSQL database (beginner-friendly approach).
+// Each service owns its TABLES logically, but connects via the same DATABASE_URL.
+// After changing this file run:
+//   npm run prisma:migrate
+//   npm run prisma:generate
+// ============================================================================
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ----------------------------------------------------------------------------
+// ROLE ENUM — exam requires ADMIN, INSPECTOR, USER
+// ----------------------------------------------------------------------------
+enum Role {
+  ADMIN
+  INSPECTOR
+  USER
+}
+
+// ----------------------------------------------------------------------------
+// EXTINGUISHER STATUS — exam-required values
+// ----------------------------------------------------------------------------
+enum ExtinguisherStatus {
+  ACTIVE
+  EXPIRED
+  UNDER_INSPECTION
+  MAINTENANCE_REQUIRED
+  SERVICED
+}
+
+// ----------------------------------------------------------------------------
+// INSPECTION STATUS
+// ----------------------------------------------------------------------------
+enum InspectionStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+// ----------------------------------------------------------------------------
+// USER — authentication + role management (User Service)
+// Table name kept as "Customer" for backward compatibility with existing DB
+// ----------------------------------------------------------------------------
+model User {
+  id               Int       @id @default(autoincrement())
+  email            String    @unique
+  firstName        String
+  lastName         String
+  phoneNumber      String?
+  nationalId       String?
+  password         String
+  role             Role      @default(USER)
+  refreshToken     String?
+  resetToken       String?
+  resetTokenExpiry DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  extinguishers          Extinguisher[]
+  inspectionsScheduled   Inspection[]   @relation("ScheduledBy")
+  inspectionsAssigned    Inspection[]   @relation("AssignedInspector")
+  maintenanceRecords     Maintenance[]
+  posts                  Post[]
+
+  @@map("Customer")
+}
+
+// ----------------------------------------------------------------------------
+// FIRE EXTINGUISHER — Fire Extinguisher Service
+// ----------------------------------------------------------------------------
+model Extinguisher {
+  id               Int                @id @default(autoincrement())
+  serialNumber     String             @unique @map("serial_number")
+  location         String             @default("Unknown")
+  type             String             @default("CO2")
+  size             String             @default("Standard")
+  installationDate DateTime?          @map("installation_date")
+  status           ExtinguisherStatus @default(ACTIVE)
+  expiryDate       DateTime?          @map("expiry_date")
+  reminderSent     Boolean            @default(false) @map("reminder_sent")
+  policeNotified   Boolean            @default(false) @map("police_notified")
+
+  userId Int?  @map("customerId")
+  user   User? @relation(fields: [userId], references: [id])
+
+  inspections        Inspection[]
+  maintenanceRecords Maintenance[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ----------------------------------------------------------------------------
+// INSPECTION — Inspection Service
+// Users select extinguisher + date + time; system notifies personnel
+// ----------------------------------------------------------------------------
+model Inspection {
+  id             Int              @id @default(autoincrement())
+  extinguisherId Int
+  extinguisher   Extinguisher     @relation(fields: [extinguisherId], references: [id], onDelete: Cascade)
+  scheduledById  Int
+  scheduledBy    User             @relation("ScheduledBy", fields: [scheduledById], references: [id])
+  inspectorId    Int?
+  inspector      User?            @relation("AssignedInspector", fields: [inspectorId], references: [id])
+  date           DateTime
+  time           String
+  status         InspectionStatus @default(SCHEDULED)
+  notes          String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ----------------------------------------------------------------------------
+// MAINTENANCE — Maintenance Service (replaces Refill for exam)
+// Inspectors log maintenance actions on extinguishers
+// ----------------------------------------------------------------------------
+model Maintenance {
+  id                Int          @id @default(autoincrement())
+  extinguisherId    Int
+  extinguisher      Extinguisher @relation(fields: [extinguisherId], references: [id], onDelete: Cascade)
+  inspectorId       Int
+  inspector         User         @relation(fields: [inspectorId], references: [id])
+  actionTaken       String
+  actionDate        DateTime     @default(now())
+  conditionObserved String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ----------------------------------------------------------------------------
+// TEMPLATE MODELS — kept for EXAM_TEMPLATE_GUIDE.md (Posts/Categories pattern)
+// ----------------------------------------------------------------------------
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  status    String   @default("DRAFT")
+  amount    Float    @default(0)
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId  Int
+  categories Category[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  posts     Post[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

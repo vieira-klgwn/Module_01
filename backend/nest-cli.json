@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/api-gateway/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": false,
+    "tsConfigPath": "apps/api-gateway/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/api-gateway",
+  "projects": {
+    "api-gateway": {
+      "type": "application",
+      "root": "apps/api-gateway",
+      "entryFile": "main",
+      "sourceRoot": "apps/api-gateway/src",
+      "compilerOptions": { "tsConfigPath": "apps/api-gateway/tsconfig.app.json" }
+    },
+    "user-service": {
+      "type": "application",
+      "root": "apps/user-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/user-service/src",
+      "compilerOptions": { "tsConfigPath": "apps/user-service/tsconfig.app.json" }
+    },
+    "fire-extinguisher-service": {
+      "type": "application",
+      "root": "apps/fire-extinguisher-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/fire-extinguisher-service/src",
+      "compilerOptions": { "tsConfigPath": "apps/fire-extinguisher-service/tsconfig.app.json" }
+    },
+    "inspection-service": {
+      "type": "application",
+      "root": "apps/inspection-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/inspection-service/src",
+      "compilerOptions": { "tsConfigPath": "apps/inspection-service/tsconfig.app.json" }
+    },
+    "maintenance-service": {
+      "type": "application",
+      "root": "apps/maintenance-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/maintenance-service/src",
+      "compilerOptions": { "tsConfigPath": "apps/maintenance-service/tsconfig.app.json" }
+    },
+    "notification-service": {
+      "type": "application",
+      "root": "apps/notification-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/notification-service/src",
+      "compilerOptions": { "tsConfigPath": "apps/notification-service/tsconfig.app.json" }
+    },
+    "report-service": {
+      "type": "application",
+      "root": "apps/report-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/report-service/src",
+      "compilerOptions": { "tsConfigPath": "apps/report-service/tsconfig.app.json" }
+    },
+    "shared": {
+      "type": "library",
+      "root": "libs/shared",
+      "entryFile": "index",
+      "sourceRoot": "libs/shared/src",
+      "compilerOptions": { "tsConfigPath": "libs/shared/tsconfig.lib.json" }
+    }
+  }
+}

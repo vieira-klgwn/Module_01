@@ -1,0 +1,1 @@
+Fire Extinguisher Management System using Nestjs & Nextjs - Written from scratch by me to strengthen my skills in nestjs and nextjs 
